@@ -1,0 +1,30 @@
+Project structure explained and step-by-step guide
+
+1) Overview (architecture)
+   - Data source -> Kafka Producer -> Kafka topic -> PySpark Structured Streaming job (consumer) -> Predictions stored to sink
+   - Optional: Use MySQL/GCP BigQuery as persistent store, dashboard reads predictions.
+
+2) Data sources & caveats
+   - For development we used `yfinance` and `nsetools` (unofficial) which are good to prototype but may be delayed or blocked. For production real-time tick data in India, you typically need a paid feed or broker API.
+   - See the README for links and further reading.
+
+3) Steps to run locally (dev)
+   - Install Docker and Docker Compose
+   - Start Kafka: `docker-compose up -d`
+   - Create Python virtualenv and install packages from `producer/requirements.txt` and `spark/requirements.txt`
+   - Train model: `python spark/train_model.py` (saves model.joblib)
+   - Start producer: `python producer/producer.py`
+   - Start spark streaming job: `spark-submit spark/spark_streaming_job.py --jars /path/to/kafka/jar` (or use pyspark)
+   - Check `/tmp/predictions` for CSV output
+
+4) Improvements for production
+   - Use a reliable real-time provider (broker / paid vendor)
+   - Deploy Kafka on Kubernetes / managed Confluent Cloud
+   - Use Spark on a cluster (Dataproc, EMR) or use Flink for low-latency inference
+   - Use a proper feature store and model registry (MLflow)
+   - Add monitoring, backtesting, risk checks, and adherence to exchange data license
+
+5) Next steps I can take with you
+   - Replace yfinance with a chosen data provider and implement a websocket or REST-based low-latency producer
+   - Improve featurization and model (LSTM, XGBoost)
+   - Deploy model serving and dashboard on GCP (Cloud Run, BigQuery)

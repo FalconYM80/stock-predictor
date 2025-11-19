@@ -1,0 +1,28 @@
+venv/
+__pycache__/
+*.log
+*.pyc
+predictions_raw/
+spark-checkpoint/
+merged.csv
+*.crc
+*.parquet
+.DS_Store
+.env
+
+
+# Spark checkpoints
+spark/checkpoints/
+
+# Spark output
+spark/predictions_raw/
+
+# Python virtual environment
+venv/
+
+# Bytecode
+__pycache__/
+*.pyc
+
+# Logs
+*.log
